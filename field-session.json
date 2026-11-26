@@ -1,0 +1,105 @@
+{
+  "root": "scratch",
+  "block_size_source": "st_blocks*512",
+  "mount_views": [
+    {
+      "revision": 1,
+      "records": [
+        "71 40 0:27 / /scratch rw - tmpfs tmpfs rw",
+        "75 71 0:32 / /scratch/import rw - tmpfs tmpfs rw"
+      ]
+    },
+    {
+      "revision": 2,
+      "records": [
+        "71 40 0:27 / /scratch rw - tmpfs tmpfs rw",
+        "76 71 0:33 / /scratch/import rw - tmpfs tmpfs rw"
+      ]
+    }
+  ],
+  "actions": [
+    [
+      0,
+      "write",
+      "old.dat",
+      65536
+    ],
+    [
+      1,
+      "link",
+      "old.dat",
+      "keep.dat"
+    ],
+    [
+      2,
+      "write",
+      "moving.dat",
+      8192
+    ],
+    [
+      3,
+      "write",
+      "grow.dat",
+      8192
+    ],
+    [
+      4,
+      "write",
+      "gone.dat",
+      65536
+    ],
+    [
+      5,
+      "hold_fd",
+      "gone.dat",
+      "reducer"
+    ],
+    [
+      6,
+      "reserve",
+      "keep.dat",
+      "downstream"
+    ],
+    [
+      7,
+      "plan",
+      "preview-1"
+    ],
+    [
+      8,
+      "replace",
+      "moving.dat"
+    ],
+    [
+      9,
+      "append",
+      "grow.dat",
+      4096
+    ],
+    [
+      10,
+      "mount_view",
+      2
+    ],
+    [
+      11,
+      "confirm",
+      "preview-1"
+    ],
+    [
+      12,
+      "close_fd",
+      "reducer"
+    ],
+    [
+      13,
+      "statfs",
+      "scratch"
+    ],
+    [
+      14,
+      "inspect",
+      "preview-1"
+    ]
+  ]
+}
