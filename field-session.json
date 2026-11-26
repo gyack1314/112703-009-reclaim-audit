@@ -61,6 +61,12 @@
       "downstream"
     ],
     [
+      6,
+      "write",
+      "import/expired.dat",
+      32768
+    ],
+    [
       7,
       "plan",
       "preview-1"
